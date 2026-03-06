@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Priyanka 🎂</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Comic Sans MS',cursive;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#ff9ecb,#ff69b4,#ff1493);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* Glowing name */
+.glow{
+font-size:40px;
+text-shadow:0 0 10px white,0 0 20px pink,0 0 40px hotpink;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 30px white,0 0 60px hotpink;}
+}
+
+/* Buttons */
+button{
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+margin:20px;
+cursor:pointer;
+background:#ff1493;
+color:white;
+box-shadow:0 0 20px white;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff69b4;
+transform:scale(1.1);
+}
+
+.section{
+padding:40px 20px;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.hidden{display:none}
+
+/* Balloons */
+.balloon{
+position:fixed;
+font-size:30px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+/* Confetti */
+.confetti{
+position:fixed;
+font-size:20px;
+animation:fall 3s linear;
+}
+
+@keyframes fall{
+0%{transform:translateY(-20px)}
+100%{transform:translateY(100vh)}
+}
+
+/* Cake */
+.cake{
+font-size:90px;
+margin:20px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+}
+
+/* Card */
+.card{
+background:#ffc0cb;
+color:#8b004f;
+width:90%;
+max-width:600px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 30px white;
+text-align:left;
+line-height:1.7;
+}
+
+/* Slider */
+.slider{
+width:90%;
+max-width:300px;
+overflow:hidden;
+border-radius:20px;
+margin:20px auto;
+box-shadow:0 0 30px white;
+}
+
+.slider img{
+width:100%;
+display:none;
+}
+
+/* Final message */
+.final{
+font-size:26px;
+padding:30px;
+background:#ff69b4;
+border-radius:25px;
+box-shadow:0 0 40px white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Intro -->
+<div class="section" id="intro">
+<h2>Preparing a Birthday Surprise... 🎁</h2>
+<h1 id="count">3</h1>
+</div>
+
+<!-- Main -->
+<div class="section hidden" id="main">
+<h1 class="glow">Happy 20th Birthday Priyanka 🎂❤️</h1>
+<button onclick="startSurprise()">Open Your Birthday Surprise</button>
+</div>
+
+<!-- Surprise -->
+<div class="section hidden" id="surprise">
+<div class="cake">🎂</div>
+
+<div class="slider">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+</div>
+
+<button onclick="openLetter()">Read My Birthday Letter 💌</button>
+</div>
+
+<!-- Letter -->
+<div class="section hidden" id="letter">
+<div class="card">
+<p id="typewriter"></p>
+</div>
+
+<button onclick="finish()">Finish Reading ❤️</button>
+</div>
+
+<!-- Final -->
+<div class="section hidden" id="final">
+<div class="final">
+✨🎉 Happy 20th Birthday Once Again Priyanka 🎉✨  
+<br><br>
+I hope today reminds you how loved and special you are.  
+You truly make my world brighter. 💖
+</div>
+</div>
+
+<script>
+
+/* Countdown */
+let n=3
+let timer=setInterval(()=>{
+n--
+document.getElementById("count").innerText=n
+if(n==0){
+clearInterval(timer)
+intro.classList.add("hidden")
+main.classList.remove("hidden")
+}
+},1000)
+
+/* Balloons */
+setInterval(()=>{
+let b=document.createElement("div")
+b.className="balloon"
+b.innerHTML="🎈"
+b.style.left=Math.random()*100+"vw"
+document.body.appendChild(b)
+setTimeout(()=>b.remove(),6000)
+},400)
+
+/* Confetti */
+function confetti(){
+for(let i=0;i<40;i++){
+let c=document.createElement("div")
+c.className="confetti"
+c.innerHTML="🎉"
+c.style.left=Math.random()*100+"vw"
+document.body.appendChild(c)
+setTimeout(()=>c.remove(),3000)
+}
+}
+
+/* Surprise */
+function startSurprise(){
+main.classList.add("hidden")
+surprise.classList.remove("hidden")
+confetti()
+}
+
+/* Slider */
+let slideIndex=0
+setInterval(()=>{
+let slides=document.querySelectorAll(".slider img")
+slides.forEach(s=>s.style.display="none")
+slideIndex++
+if(slideIndex>slides.length) slideIndex=1
+slides[slideIndex-1].style.display="block"
+},2000)
+
+/* Typewriter Letter */
+const text=`Happy 20th Birthdayyy Babyy 🎂❤️
+
+Today the world became a better place because it’s the day you were born. And for me, it’s even more special because the girl who means so much to me is celebrating her 20th birthday today.
+
+I just want you to know how happy I feel to have you in my life. Even though we are miles apart, you still manage to make my days brighter. Sometimes just seeing a notification from you can completely change my mood.
+
+There are so many little things about you that I love. The way you randomly send me your pictures, the sweet voice notes you drop without warning, and those calls where we just talk and forget about everything else. Your voice has this strange magic — it calms me, makes me smile, and sometimes makes me miss you even more.
+
+One of my favorite things is listening to you talk about your life. The way you share your stories, your experiences, and even your problems makes me feel closer to you. I might not always know the perfect words to say, but please remember that I always care and I will always try to be there for you.
+
+Turning 20 is a beautiful new chapter in your life. I hope this year brings you countless smiles, success in everything you work for, and all the happiness you truly deserve.
+
+And selfishly, I hope I get to stay by your side through all those moments — supporting you, listening to you, laughing with you, and slowly building the future we talk about.
+
+You are special to me in ways I can’t fully explain. I’m really grateful that you are in my life. I love you a lott.
+
+Once again, happy 20th birthday baby. I hope today makes you feel as loved and wonderful as you truly are. ❤️`
+
+let i=0
+
+function openLetter(){
+surprise.classList.add("hidden")
+letter.classList.remove("hidden")
+typeWriter()
+}
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typewriter").innerHTML+=text.charAt(i)
+i++
+setTimeout(typeWriter,25)
+}
+}
+
+function finish(){
+letter.classList.add("hidden")
+final.classList.remove("hidden")
+confetti()
+}
+
+</script>
+
+</body>
+</html>
